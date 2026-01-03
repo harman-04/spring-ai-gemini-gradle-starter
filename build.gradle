@@ -1,0 +1,68 @@
+// This section defines the plugins used in the project.
+// Plugins extend Gradle’s functionality (like adding support for Java or Spring Boot).
+plugins {
+    id 'java'                                     // Enables Java support in Gradle.
+    id 'org.springframework.boot' version '3.5.9' // Adds Spring Boot support (auto-configuration, packaging, etc.).
+    id 'io.spring.dependency-management' version '1.1.7' // Manages dependencies consistently using Spring’s BOM.
+}
+
+// Group and version define the project’s identity.
+// Group → like a namespace (here "com").
+// Version → current version of the project (here "0.0.1-SNAPSHOT").
+group = 'com'
+version = '0.0.1-SNAPSHOT'
+
+// Description of the project (for documentation or metadata).
+description = 'Demo project for Spring Boot - Spring AI (Google gemini) genai'
+
+// Java toolchain configuration.
+// This ensures the project uses Java 25 (instead of relying on whatever version is installed locally).
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+// Repositories tell Gradle where to look for dependencies.
+// "mavenCentral" is the main public repository for Java libraries.
+repositories {
+    mavenCentral()
+}
+
+// Define extra properties (like variables).
+// Here, we set the version of Spring AI to 1.1.2.
+ext {
+    set('springAiVersion', "1.1.2")
+}
+
+// Dependencies are external libraries your project needs.
+// Gradle will download them automatically from repositories.
+dependencies {
+    // Spring Boot starter for building web applications (REST APIs, controllers, etc.).
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Spring AI starter for Google Gemini GenAI model.
+    // This allows integration with Google’s Gemini AI through Spring AI.
+    implementation 'org.springframework.ai:spring-ai-starter-model-google-genai'
+
+    // Spring Boot starter for testing (JUnit, Mockito, etc.).
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // JUnit platform launcher (needed to run tests).
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Dependency management section.
+// This imports the Spring AI BOM (Bill of Materials).
+// BOM ensures all Spring AI dependencies use compatible versions (avoids conflicts).
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+    }
+}
+
+// Configure the test task.
+// This tells Gradle to use JUnit Platform (JUnit 5) for running tests.
+tasks.named('test') {
+    useJUnitPlatform()
+}

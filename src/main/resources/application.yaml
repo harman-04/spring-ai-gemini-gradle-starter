@@ -1,0 +1,27 @@
+spring:
+  application:
+    # This sets the name of the Spring Boot application.
+    # It’s useful for logging, monitoring, or when running multiple services.
+    name: spring-ai-gradle-demo
+
+  ai:
+    google:
+      genai:
+        # This is the API key used to authenticate with Google’s Gemini GenAI service.
+        # Replace "AI" with your actual API key from Google.
+        api-key: AI
+
+        chat:
+          options:
+            # This specifies which AI model to use.
+            # "gemini-2.5-flash" is a fast, lightweight version of Gemini.
+            model: gemini-2.5-flash
+
+            # Temperature controls creativity/randomness of the AI’s output.
+            # - Low values (e.g., 0.2) → more predictable, factual responses.
+            # - High values (e.g., 0.8) → more creative, varied responses.
+            temperature: 0.8
+
+            # This sets the maximum number of tokens (words/pieces of text) the AI can generate.
+            # Example: 500 tokens ≈ 350–400 words of output.
+            max-output-tokens: 500
